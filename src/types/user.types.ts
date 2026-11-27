@@ -104,7 +104,10 @@ export interface AlertboxSetting {
 export interface AlertboxEvent {
   id: string;
   eventType: "TIP" | "MEMBERSHIP" | "MERCH" | "FOLLOW";
-  isEnabled: boolean;
+  disabledAt: string | null;
+  minTip: number;
+  isAlwaysShow: string | null;
+  deletedAt: string | null;
   prefix: string | null;
   subfix: string | null;
   messageLayout: string | null;

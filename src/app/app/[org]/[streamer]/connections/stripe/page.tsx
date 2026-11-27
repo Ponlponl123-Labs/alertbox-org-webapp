@@ -24,6 +24,9 @@ function StripePageContent() {
   const routeParams = useParams();
   const params = useSearchParams();
   const code = params.get("code");
+  const user_id = params.get("user_id");
+  const account_id = params.get("account_id");
+  const stripe_user_id = params.get("stripe_user_id");
   const state = params.get("state");
 
   const canManageIntegrations = canAccessStreamer(
@@ -87,7 +90,16 @@ function StripePageContent() {
 
     authFetch(getApiUrl(targetEndpoint), {
       method: "POST",
-      body: code,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        code,
+        state,
+        user_id,
+        account_id,
+        stripe_user_id,
+      }),
     })
       .then((res) => {
         if (!res.ok) throw new Error("Failed to connect");
@@ -102,7 +114,7 @@ function StripePageContent() {
     return () => {
       if (timer) clearTimeout(timer);
     };
-  }, [code, state, router, userInfo, authFetch, backHref, activeOrg?.id, activeStreamer?.id]);
+  }, [code, state, router, userInfo, authFetch, backHref, activeOrg?.id, activeStreamer?.id, user_id, account_id, stripe_user_id]);
 
   useEffect(() => {
     if ((code && state) || !userInfo || !connectionsEndpoint) {

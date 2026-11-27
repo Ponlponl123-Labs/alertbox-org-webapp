@@ -1146,7 +1146,8 @@
         "gateway_desc": "Enterprise-grade payment gateway for accepting credit/debit cards, Apple Pay, and Google Pay globally."
       },
       "redirect": {
-        "redirecting_streamer": "Redirecting to streamer settings..."
+        "redirecting_streamer": "Redirecting to streamer settings...",
+        "invalid_state": "Invalid connection redirect. Organization or streamer not found."
       },
       "toasts": {
         "save_failed": "Failed to save integration settings",

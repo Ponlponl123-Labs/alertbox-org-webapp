@@ -7,6 +7,7 @@ const TRUSTED_OAUTH_HOSTS = new Set([
   "discord.com",
   "discordapp.com",
   "connect.stripe.com",
+  "marketplace.stripe.com",
   "streamlabs.com",
   "www.streamlabs.com",
 ]);

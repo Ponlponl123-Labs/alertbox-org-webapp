@@ -94,6 +94,9 @@ describe("Security Primitives", () => {
         validateOAuthRedirectUrl("https://connect.stripe.com/oauth/authorize?client_id=1"),
       ).toBe("https://connect.stripe.com/oauth/authorize?client_id=1");
       expect(
+        validateOAuthRedirectUrl("https://marketplace.stripe.com/oauth/v2/chnlink_123/authorize?client_id=1"),
+      ).toBe("https://marketplace.stripe.com/oauth/v2/chnlink_123/authorize?client_id=1");
+      expect(
         validateOAuthRedirectUrl("https://streamlabs.com/api/v2.0/authorize?scope=alerts"),
       ).toBe("https://streamlabs.com/api/v2.0/authorize?scope=alerts");
       expect(
