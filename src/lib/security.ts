@@ -17,9 +17,14 @@ const SOCIAL_HOST_ALLOWLIST: Record<string, readonly string[]> = {
   youtube: ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"],
   twitter: ["x.com", "www.x.com", "twitter.com", "www.twitter.com"],
   facebook: ["facebook.com", "www.facebook.com", "fb.com", "m.facebook.com"],
+  instagram: ["instagram.com", "www.instagram.com"],
+  tiktok: ["tiktok.com", "www.tiktok.com"],
   reddit: ["reddit.com", "www.reddit.com", "old.reddit.com"],
   discord: ["discord.gg", "discord.com", "www.discord.com", "discordapp.com"],
+  github: ["github.com", "www.github.com"],
 };
+
+const PRIVATE_HOST_RE = /^(localhost$|127\.|10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|169\.254\.|0\.0\.0\.0$|\[::1\]$|::1$)/i;
 
 export function isSafePathSegment(value: string | number | null | undefined): value is string | number {
   if (typeof value === "number") {
@@ -99,9 +104,14 @@ export function validateOAuthRedirectUrl(rawUrl: string): string | null {
 }
 
 export function isAllowedSocialHost(platform: string, hostname: string): boolean {
-  const allowed = SOCIAL_HOST_ALLOWLIST[platform.toLowerCase()];
+  const key = platform.toLowerCase();
+  const host = hostname.toLowerCase();
+  if (key === "custom") {
+    return SAFE_FQDN_RE.test(host) && !PRIVATE_HOST_RE.test(host);
+  }
+  const allowed = SOCIAL_HOST_ALLOWLIST[key];
   if (!allowed) return false;
-  return allowed.includes(hostname.toLowerCase());
+  return allowed.includes(host);
 }
 
 export function isSafeHref(href: string | null | undefined): boolean {

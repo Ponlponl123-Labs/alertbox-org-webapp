@@ -2,7 +2,15 @@
 
 import React, { useEffect, useState } from "react";
 import { useStore } from "zustand";
-import { FlagIcon } from "@phosphor-icons/react";
+import {
+  FlagIcon,
+  ProhibitIcon,
+  UserSwitchIcon,
+  WarningCircleIcon,
+  ChatCenteredDotsIcon,
+  MegaphoneSimpleIcon,
+  DotsThreeCircleIcon,
+} from "@phosphor-icons/react";
 import { coreStore } from "@/hooks/store/core";
 import { getApiUrl } from "@/lib/api";
 import { formatI18n } from "@/lib/i18n";
@@ -41,6 +49,15 @@ const REPORT_TOPICS = [
 ] as const;
 
 type ReportTopic = (typeof REPORT_TOPICS)[number];
+
+const TOPIC_ICONS: Record<ReportTopic, React.ComponentType<{ size?: number; weight?: "bold" | "fill" | "regular"; className?: string }>> = {
+  INAPPROPRIATE_CONTENT: ProhibitIcon,
+  IMPERSONATION: UserSwitchIcon,
+  FRAUD_SCAM: WarningCircleIcon,
+  HARASSMENT: ChatCenteredDotsIcon,
+  SPAM: MegaphoneSimpleIcon,
+  OTHER: DotsThreeCircleIcon,
+};
 
 export function ReportStreamerDialog({
   username,
@@ -185,17 +202,31 @@ export function ReportStreamerDialog({
             <label className="text-xs font-semibold text-foreground/80">
               {rp.topic_label}
             </label>
-            <Select value={topic} onValueChange={(v) => setTopic(v as ReportTopic)}>
-              <SelectTrigger className="w-full h-10! border-2 rounded-md text-xs">
-                <SelectValue />
+            <Select value={topic} onValueChange={(v) => v && setTopic(v as ReportTopic)}>
+              <SelectTrigger className="w-full h-10! rounded-xl border-0 bg-input dark:bg-input/30 dark:hover:bg-input/50 px-3 text-xs font-medium transition-all">
+                <SelectValue>
+                  {(() => {
+                    const ActiveIcon = TOPIC_ICONS[topic];
+                    return (
+                      <span className="flex items-center gap-2 truncate">
+                        <ActiveIcon size={15} weight="fill" className="shrink-0 text-foreground/80" />
+                        <span className="truncate font-medium text-foreground">{rp.topics[topic]}</span>
+                      </span>
+                    );
+                  })()}
+                </SelectValue>
               </SelectTrigger>
-              <SelectContent className="w-full -translate-x-5 -translate-y-2">
+              <SelectContent alignItemWithTrigger={false} className="rounded-2xl p-1">
                 <SelectGroup>
-                  {REPORT_TOPICS.map((key) => (
-                    <SelectItem key={key} value={key}>
-                      {rp.topics[key]}
-                    </SelectItem>
-                  ))}
+                  {REPORT_TOPICS.map((key) => {
+                    const ItemIcon = TOPIC_ICONS[key];
+                    return (
+                      <SelectItem key={key} value={key} className="rounded-xl px-2.5 py-2 text-xs font-medium">
+                        <ItemIcon size={15} weight="fill" className="shrink-0 text-foreground/75" />
+                        <span>{rp.topics[key]}</span>
+                      </SelectItem>
+                    );
+                  })}
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -213,7 +244,7 @@ export function ReportStreamerDialog({
               minLength={10}
               maxLength={2000}
               required
-              className="rounded-md border-2 text-xs resize-none"
+              className="rounded-xl border-0 bg-input dark:bg-input/30 dark:hover:bg-input/50 text-xs resize-none"
             />
           </div>
 
@@ -236,7 +267,7 @@ export function ReportStreamerDialog({
               placeholder={rp.email_placeholder}
               maxLength={320}
               required
-              className="h-10 rounded-md border-2 text-xs"
+              className="h-10 rounded-xl border-0 bg-input dark:bg-input/30 dark:hover:bg-input/50 text-xs"
             />
             {mxStatus !== "idle" && (
               <p

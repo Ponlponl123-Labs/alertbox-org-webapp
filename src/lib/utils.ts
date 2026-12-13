@@ -21,8 +21,11 @@ const SOCIAL_BASE_URLS: Record<string, string> = {
   youtube: "https://youtube.com/@",
   twitter: "https://x.com/",
   facebook: "https://facebook.com/",
+  instagram: "https://instagram.com/",
+  tiktok: "https://tiktok.com/@",
   reddit: "https://reddit.com/user/",
   discord: "https://discord.gg/",
+  github: "https://github.com/",
 };
 
 export function getSocialUrl(platform: string, value: string): string {
@@ -36,7 +39,13 @@ export function getSocialUrl(platform: string, value: string): string {
   if (/^https?:\/\//i.test(trimmed)) {
     try {
       const url = new URL(trimmed);
+      if (platform.toLowerCase() === "custom" && url.protocol !== "https:") {
+        return "";
+      }
       if (url.protocol !== "https:" && url.protocol !== "http:") {
+        return "";
+      }
+      if (url.username || url.password) {
         return "";
       }
       if (!isAllowedSocialHost(platform, url.hostname)) {

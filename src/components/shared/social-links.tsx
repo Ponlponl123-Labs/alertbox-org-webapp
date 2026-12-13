@@ -26,12 +26,12 @@ export function SocialLinks({
   if (!items.length) return null;
 
   return (
-    <div className={cn("flex items-center gap-1.5", className)}>
-      {items.map((item) => {
+    <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
+      {items.map((item, idx) => {
         const Icon = item.icon;
         return (
           <Link
-            key={item.key}
+            key={item.id ?? `${item.key}-${idx}`}
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"

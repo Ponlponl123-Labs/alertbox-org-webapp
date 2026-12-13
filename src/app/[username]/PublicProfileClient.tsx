@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/tooltip";
 import { AnimatePresence, motion, useIsomorphicLayoutEffect, useScroll, useTransform, Variants } from "motion/react";
 import { SocialLinks } from "@/components/shared";
-import PullCord from "@/components/kokonutui/pull-cord";
 import DrapeBackground from "@/components/kokonutui/drape-background";
 import { PageTransition } from "@/components/animate-ui/components/page-transition";
 import { Button } from "@/components/ui/button";
@@ -61,6 +60,7 @@ import {
 
 import { MAX_UPLOAD_BYTES } from "@/consts/profile";
 import type { PaymentMethodType, PublicProfileData } from "@/types/profile.types";
+import type { SocialLinkRecord } from "@/types/social.types";
 
 export type { PublicProfileData } from "@/types/profile.types";
 
@@ -71,6 +71,18 @@ const ImageCropperModal = dynamic(
     ),
   { ssr: false },
 );
+
+const CreatorSocialsModal = dynamic(
+  () =>
+    import("@/components/features/modals/creator-socials-modal").then(
+      (mod) => mod.CreatorSocialsModal,
+    ),
+  { ssr: false },
+);
+
+const PullCord = dynamic(() => import("@/components/kokonutui/pull-cord"), {
+  ssr: false,
+});
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
@@ -120,6 +132,8 @@ export default function PublicProfileClient({
   const [isSaving, setIsSaving] = React.useState(false);
   const [isAnythingChanged, setIsAnythingChanged] = React.useState(false);
   const [cropperOpen, setCropperOpen] = useState(false);
+  const [socialsModalOpen, setSocialsModalOpen] = useState(false);
+  const [socialsOverride, setSocialsOverride] = useState<SocialLinkRecord[] | null>(null);
   const [imageToCrop, setImageToCrop] = useState<string | null>(null);
   const [cropType, setCropType] = useState<"avatar" | "banner">("avatar");
   const [pendingRemoveMedia, setPendingRemoveMedia] = useState<"avatar" | "banner" | null>(null);
@@ -159,6 +173,7 @@ export default function PublicProfileClient({
       prevStreamerIdRef.current = activeStreamer.id;
       setDisplayName(activeStreamer.displayName || "");
       setBio(activeStreamer.bio || "");
+      setSocialsOverride(null);
     }
   }, [isMock, activeStreamer]);
 
@@ -414,7 +429,8 @@ export default function PublicProfileClient({
 
   return (
     <div
-      className="flex flex-col min-h-screen bg-linear-to-b from-zinc-50 to-zinc-100 dark:from-zinc-950 dark:to-black relative font-sans"
+      className={cn("flex flex-col min-h-screen relative font-sans",
+        isMock && "bg-linear-to-b from-zinc-50 to-zinc-100 dark:from-zinc-950 dark:to-black")}
       style={
         {
           "--primary": primaryOklch,
@@ -437,9 +453,11 @@ export default function PublicProfileClient({
         accept="image/png,image/jpeg,image/webp"
         className="hidden"
       />
-      <div className="fixed top-0 right-0 z-50 zoom-50">
-        <PullCord />
-      </div>
+      {!isMock && (
+        <div className="fixed top-0 right-0 z-50 zoom-50">
+          <PullCord />
+        </div>
+      )}
       <AnimatePresence mode="popLayout">
         <motion.div
           key={bannerUrl}
@@ -692,15 +710,35 @@ export default function PublicProfileClient({
               initial={{ opacity: 0, y: 4, filter: "blur(6px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ delay: 0.4, duration: 0.4 }}
-              className={cn("flex items-center gap-2 mt-3 select-none **:cursor-default",
-                // isMock && canEditProfile && "p-1 -m-1 mt-3 hover:bg-foreground/10 rounded-sm transition-interactive"
-              )
-              }
+              className={cn(
+                "flex items-center gap-2 mt-3 select-none",
+                isMock && canEditProfile && "p-1 -m-1 mt-3 hover:bg-foreground/10 rounded-xl transition-interactive cursor-pointer group",
+              )}
+              onClick={() => {
+                if (isMock && canEditProfile) setSocialsModalOpen(true);
+              }}
+              onKeyDown={(e) => {
+                if (isMock && canEditProfile && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  setSocialsModalOpen(true);
+                }
+              }}
+              role={isMock && canEditProfile ? "button" : undefined}
+              tabIndex={isMock && canEditProfile ? 0 : undefined}
+              aria-label={isMock && canEditProfile ? "Edit creator social links" : undefined}
             >
-              <SocialLinks socials={profileData} iconSize={22} colored />
-              {
-                // isMock && canEditProfile && <PencilEdit02 size={16} className={"size-8 p-1.75"} animateOnHover />
-              }
+              <SocialLinks
+                socials={socialsOverride ? { ...profileData, socials: socialsOverride } : profileData}
+                iconSize={22}
+                colored
+                className={isMock && canEditProfile ? "pointer-events-none" : undefined}
+              />
+              {isMock && canEditProfile && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border-none bg-muted mx-1 px-2.5 py-1 text-xs font-medium text-foreground/75 group-hover:text-foreground transition-colors">
+                  <PencilEdit02 size={14} animateOnHover />
+                  <span>{lang.data.app.profile.socials.title}</span>
+                </span>
+              )}
             </motion.div>
           </div>
         </div>
@@ -861,6 +899,32 @@ export default function PublicProfileClient({
           onCropComplete={onCropComplete}
         />
       }
+      {isMock && canEditProfile && targetOrg && targetStreamer && (
+        <CreatorSocialsModal
+          open={socialsModalOpen}
+          onOpenChange={setSocialsModalOpen}
+          orgSegment={targetOrg}
+          streamerSegment={targetStreamer}
+          initialSocials={socialsOverride ?? profileData.socials}
+          authFetch={authFetch}
+          onSaved={(savedLinks) => {
+            setSocialsOverride(savedLinks);
+            if (activeStreamer) {
+              const pick = (name: string) =>
+                savedLinks.find((l) => l.platformName === name && !l.disabledAt)?.value ?? null;
+              patchStreamer(activeStreamer.id, {
+                socials: savedLinks,
+                twitch: pick("twitch"),
+                youtube: pick("youtube"),
+                twitter: pick("twitter"),
+                facebook: pick("facebook"),
+                reddit: pick("reddit"),
+                discord: pick("discord"),
+              });
+            }
+          }}
+        />
+      )}
       <AlertDialog
         open={Boolean(pendingRemoveMedia)}
         onOpenChange={(open) => !open && !isRemovingMedia && setPendingRemoveMedia(null)}

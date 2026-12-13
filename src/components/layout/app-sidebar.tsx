@@ -354,6 +354,7 @@ const AppSidebar = React.memo(function AppSidebar() {
         text: lang.data.app.sidebar.links.analytics,
         icon: <ChartLine size={16} />,
         href: `/app/${orgKey}/${streamerKey}/analytics`,
+        disabled: true,
       });
     }
 
@@ -593,6 +594,21 @@ const AppSidebar = React.memo(function AppSidebar() {
                           </div>
                         </Collapsible.Panel>
                       </Collapsible.Root>
+                    ) : l.disabled ? (
+                      <Button
+                        key={l.id}
+                        disabled
+                        className={cn(
+                          "rounded-xl text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 opacity-35 w-full justify-start relative cursor-not-allowed",
+                          isSidebarCollapsed && "p-2.5"
+                        )}
+                        variant="ghost"
+                      >
+                        <div className="size-4 shrink-0 flex items-center justify-center">{l.icon}</div>
+                        {!isCollapsed && (
+                          <span className="text-xs truncate">{l.text}</span>
+                        )}
+                      </Button>
                     ) : (
                       <Link key={l.id} href={l.href}>
                         <AnimateIcon animateOnHover asChild>

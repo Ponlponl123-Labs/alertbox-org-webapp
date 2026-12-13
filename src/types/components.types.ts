@@ -82,6 +82,7 @@ export interface SidebarItem {
   text: string;
   icon: ReactNode;
   href?: string;
+  disabled?: boolean;
   links?: SidebarLink[];
 }
 

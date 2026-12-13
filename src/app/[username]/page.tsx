@@ -68,11 +68,11 @@ export default async function PublicProfilePage({ params }: Props) {
   const initialData = await fetchProfileData(username);
 
   return (
-    <>
+    <main className="bg-linear-to-b from-zinc-50 to-zinc-100 dark:from-zinc-950 dark:to-black">
       <section className="w-screen min-h-dvh">
         <PublicProfileClient username={username} initialData={initialData} />
       </section>
       <Footer username={username} initialData={initialData} />
-    </>
+    </main>
   );
 }

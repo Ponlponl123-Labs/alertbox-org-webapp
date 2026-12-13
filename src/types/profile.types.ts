@@ -1,3 +1,5 @@
+import type { SocialLinkRecord } from "@/types/social.types";
+
 export type PaymentMethodType =
   | "stripe"
   | "xendit"
@@ -21,6 +23,7 @@ export interface PublicProfileData {
   facebook: string | null;
   reddit: string | null;
   discord: string | null;
+  socials?: SocialLinkRecord[] | null;
   defaultDonorName?: string | null;
   defaultDonorAmount?: number | null;
   minTipAmount?: number | null;

@@ -2,7 +2,18 @@ import type { SOCIAL_PLATFORMS } from "@/consts/social";
 
 export type SocialPlatformKey = (typeof SOCIAL_PLATFORMS)[number]["key"];
 
+export interface SocialLinkRecord {
+  id: string;
+  platform: number;
+  platformName: string;
+  label: string | null;
+  value: string;
+  sortOrder: number;
+  disabledAt?: string | null;
+}
+
 export interface SocialItem {
+  id?: string;
   key: SocialPlatformKey;
   label: string;
   value: string;
@@ -12,8 +23,14 @@ export interface SocialItem {
 }
 
 export type SocialsInput =
-  | { [key in SocialPlatformKey]?: string | null | undefined }
-  | { [key: string]: unknown }
+  | SocialLinkRecord[]
+  | ({ [key in SocialPlatformKey]?: string | null | undefined } & {
+      socials?: SocialLinkRecord[] | null;
+    })
+  | {
+      socials?: SocialLinkRecord[] | null;
+      [key: string]: unknown;
+    }
   | null
   | undefined;
 

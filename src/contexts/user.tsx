@@ -188,6 +188,7 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
       try {
         const r = await fetch(getApiUrl("/api/v1/me"), {
           method: "GET",
+          cache: "no-store",
           headers: { authorization: authHeader },
           ...(FETCH_CREDENTIALS ? { credentials: FETCH_CREDENTIALS } : {}),
           ...(signal ? { signal } : {}),

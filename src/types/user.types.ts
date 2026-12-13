@@ -1,3 +1,5 @@
+import type { SocialLinkRecord } from "@/types/social.types";
+
 export interface Organization {
   id: string;
   type?: "COMMUNITY" | "ENTERPRISE";
@@ -62,6 +64,7 @@ export interface Profile {
   facebook: string | null;
   reddit: string | null;
   discord: string | null;
+  socials?: SocialLinkRecord[] | null;
   defaultDonorName: string;
   defaultDonorAmount: number;
   defaultDonorAvatar: string | null;
