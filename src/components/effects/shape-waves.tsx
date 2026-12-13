@@ -31,6 +31,7 @@ export interface ShapeWavesProps {
   introDuration?: number;
   introKey?: string | number;
   paused?: boolean;
+  fps?: number;
   onError?: (error: Error) => void;
   className?: string;
 }
@@ -253,6 +254,7 @@ export default function ShapeWaves({
   introDuration = 1.6,
   introKey = 0,
   paused = false,
+  fps = 30,
   onError,
   className = "",
 }: ShapeWavesProps) {
@@ -285,6 +287,7 @@ export default function ShapeWaves({
     intro,
     introDuration: Math.max(0.1, introDuration),
     paused,
+    fps,
   });
   const onErrorRef = useRef(onError);
   const updateMaskRef = useRef<() => void>(() => {});
@@ -317,6 +320,7 @@ export default function ShapeWaves({
       intro,
       introDuration: Math.max(0.1, introDuration),
       paused,
+      fps,
     };
     onErrorRef.current = onError;
     wakeRef.current();
@@ -345,6 +349,7 @@ export default function ShapeWaves({
     intro,
     introDuration,
     paused,
+    fps,
     onError,
   ]);
 
@@ -500,7 +505,7 @@ export default function ShapeWaves({
       const cw = root.clientWidth || canvas.clientWidth;
       const ch = root.clientHeight || canvas.clientHeight;
       if (cw <= 0 || ch <= 0) return;
-      const maxDpr = window.innerWidth < 768 ? 1 : 1.5;
+      const maxDpr = 1;
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       width = Math.max(1, Math.round(cw * dpr));
       height = Math.max(1, Math.round(ch * dpr));
@@ -522,10 +527,18 @@ export default function ShapeWaves({
       if (disposed) return;
 
       const cfg = cfgRef.current;
+      const animating = shouldAnimate();
+      const frameInterval = 1000 / Math.max(15, Math.min(60, cfg.fps));
+      if (lastTime && now - lastTime < frameInterval - 1) {
+        if (animating || introProgress < 1 || pointerStrength > 0.001) {
+          frameId = requestAnimationFrame(renderFrame);
+        }
+        return;
+      }
+
       const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0;
       lastTime = now;
 
-      const animating = shouldAnimate();
       if (animating) {
         simTime += dt * 0.1 * cfg.speed;
         const rad = (cfg.direction * Math.PI) / 180;
@@ -654,7 +667,7 @@ export default function ShapeWaves({
     const rafInit = requestAnimationFrame(() => resize(false));
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", invalidateRect, { passive: true });
+    window.addEventListener("scroll", invalidateRect, { passive: true, capture: true });
     document.addEventListener("visibilitychange", onVisibility);
     reduceMq.addEventListener("change", wake);
 
@@ -665,7 +678,7 @@ export default function ShapeWaves({
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", invalidateRect);
+      window.removeEventListener("scroll", invalidateRect, { capture: true });
       document.removeEventListener("visibilitychange", onVisibility);
       reduceMq.removeEventListener("change", wake);
       wakeRef.current = () => {};

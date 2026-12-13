@@ -139,7 +139,7 @@ export function OrgSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
         <AnimateIcon animateOnHover animation="default" asChild>
           <PopoverTrigger
             className={cn(
-              "w-full p-1.5 rounded-2xl hover:bg-foreground/10 border-2 border-transparent data-popup-open:border-border data-popup-open:bg-foreground/5 text-left select-none outline-none focus-visible:ring-1 focus-visible:ring-primary",
+              "w-full p-1 rounded-xl hover:bg-foreground/10 border-2 border-transparent data-popup-open:border-border data-popup-open:bg-foreground/5 text-left select-none outline-none focus-visible:ring-1 focus-visible:ring-primary",
               isCollapsed && "justify-center p-0",
             )}
             title={displayName}
@@ -147,7 +147,7 @@ export function OrgSwitcher({ isCollapsed }: { isCollapsed?: boolean }) {
             <AnimatePresence mode="popLayout">
               <motion.div
                 initial={{ opacity: 0, y: 6, scale: 0.95, filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                 exit={{ opacity: 0, y: -6, scale: 0.95, filter: "blur(4px)" }}
                 transition={{
                   duration: 0.36,

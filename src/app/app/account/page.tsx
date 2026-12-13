@@ -174,6 +174,7 @@ function Page() {
             animate={{
               opacity: !bannerUrl || isBannerLoaded ? 1 : 0,
               filter: !bannerUrl || isBannerLoaded ? "blur(0px)" : "blur(6px)",
+              transitionEnd: !bannerUrl || isBannerLoaded ? { filter: "none" } : undefined,
             }}
             exit={{ opacity: 0, filter: "blur(6px)" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}

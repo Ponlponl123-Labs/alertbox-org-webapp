@@ -328,7 +328,7 @@ const OrgAnalytics = React.memo(function OrgAnalytics({ orgId }: { orgId?: strin
           <motion.div
             key="analytics-skeleton"
             initial={{ opacity: 0, filter: "blur(4px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
             exit={{ opacity: 0, filter: "blur(4px)" }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
             className="flex flex-col gap-6"
@@ -339,7 +339,7 @@ const OrgAnalytics = React.memo(function OrgAnalytics({ orgId }: { orgId?: strin
           <motion.div
             key="analytics-content"
             initial={{ opacity: 0, filter: "blur(4px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
             exit={{ opacity: 0, filter: "blur(4px)" }}
             transition={{ duration: 0.28, ease: "easeOut" }}
             className="flex flex-col gap-6"

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   Momo_Trust_Display,
   Noto_Serif_Thai,
+  Nunito_Sans,
   Inter_Tight,
   DM_Sans,
   Rubik,
@@ -49,6 +50,12 @@ const notoSarifThai = Noto_Serif_Thai({
   subsets: ["latin"],
   display: "swap",
 });
+
+const nunitoSans = Nunito_Sans({
+  variable: "--font-nunito-sans",
+  subsets: ["latin"],
+  display: "swap",
+})
 
 const lexendExa = Lexend_Exa({
   variable: "--font-lexend-exa",
@@ -99,6 +106,7 @@ export default function RootLayout({
         "h-dvh overflow-hidden",
         "antialiased",
         momoTrustDisplay.variable,
+        nunitoSans.variable,
         dmSans.variable,
         rubik.variable,
         baiJamJuree.variable,

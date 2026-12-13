@@ -83,7 +83,7 @@ export default function HeroStudio() {
           {isExpanded && (
             <motion.span
               initial={{ opacity: 0, filter: "blur(4px)", x: -8 }}
-              animate={{ opacity: 1, filter: "blur(0px)", x: 0 }}
+              animate={{ opacity: 1, filter: "blur(0px)", x: 0, transitionEnd: { filter: "none" } }}
               transition={{ duration: 0.35, delay: 0.08, ease: "easeOut" }}
               className="whitespace-nowrap pl-2 pr-1.5 inline-block"
             >
@@ -98,7 +98,7 @@ export default function HeroStudio() {
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             <motion.h2
               initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
               transition={{
                 duration: 0.75,
                 delay: 1,
@@ -111,7 +111,7 @@ export default function HeroStudio() {
 
             <motion.div
               initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
               transition={{
                 duration: 0.75,
                 delay: 1.15,
@@ -162,7 +162,7 @@ export default function HeroStudio() {
           </div>
           <motion.div
             initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
             transition={{
               duration: 0.75,
               delay: 1.25,
@@ -176,7 +176,7 @@ export default function HeroStudio() {
                   <motion.div
                     key={i}
                     initial={{ opacity: 0, x: 12, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                    animate={{ opacity: 1, x: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                     transition={{
                       duration: 0.5,
                       delay: 1.35 + i * 0.08,

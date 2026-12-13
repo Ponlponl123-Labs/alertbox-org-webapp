@@ -379,6 +379,7 @@ const SLIDE_VARIANTS: Variants = {
     opacity: 1,
     x: 0,
     filter: 'blur(0px)',
+    transitionEnd: { filter: 'none' },
     transition: { duration: 0.24, ease: ease.out },
   },
   exit: (dir: number) => ({
@@ -464,16 +465,28 @@ function ViewPageTransition({
       effect === 'random' ? pickEffect(effectRef.current) : effect;
   }, [effect, key]);
 
-  const refreshStyle = () => {
+  const refreshStyle = React.useCallback(() => {
     if (!localRef.current || !styleRef.current) return;
-    styleRef.current.textContent =
+    const nextCss =
       `::view-transition-image-pair(*.${className}){border-radius:${clipRadius(localRef.current)}}` +
       `::view-transition-old(*.${className}),::view-transition-new(*.${className}){background-color:${backgroundOf(localRef.current)}}`;
-  };
+    if (styleRef.current.textContent !== nextCss) {
+      styleRef.current.textContent = nextCss;
+    }
+  }, [className]);
 
-  React.useLayoutEffect(refreshStyle);
+  React.useLayoutEffect(refreshStyle, [refreshStyle, key]);
+
+  const needsPointerFrame =
+    effect === 'iris' ||
+    effect === 'zoom' ||
+    effect === 'stack' ||
+    effect === 'bands' ||
+    effect === 'chop' ||
+    effect === 'random';
 
   React.useEffect(() => {
+    if (!needsPointerFrame) return;
     const onInput = (event: Event) => {
       if (!localRef.current) return;
       pointRef.current =
@@ -488,7 +501,7 @@ function ViewPageTransition({
       document.removeEventListener('pointerdown', onInput, true);
       document.removeEventListener('keydown', onInput, true);
     };
-  }, []);
+  }, [needsPointerFrame]);
 
   const animation = (types: string[]) => {
     markRoot();
@@ -556,7 +569,7 @@ function PageTransitionShared({
     if (!localRef.current) return;
     fromRef.current = radii.get(name);
     radii.set(name, getComputedStyle(localRef.current).borderRadius);
-  });
+  }, [name]);
 
   return (
     <AnimateView

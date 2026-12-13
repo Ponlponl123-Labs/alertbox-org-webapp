@@ -211,9 +211,6 @@ export default function BackendLivenessBanner() {
                   <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                     <div className="relative flex items-center justify-center size-2.5 shrink-0">
                       <span
-                        className={`animate-ping absolute inline-flex size-full rounded-full ${conf.ping} opacity-75`}
-                      />
-                      <span
                         className={`relative inline-flex rounded-full size-2 ${conf.dot} shadow-[0_0_8px_currentColor]`}
                       />
                     </div>
@@ -221,7 +218,7 @@ export default function BackendLivenessBanner() {
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${conf.badgeBg} ${conf.badgeText} border ${conf.badgeBorder} shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] shrink-0`}
                     >
-                      <Icon className="size-3 shrink-0 animate-pulse" weight="fill" />
+                      <Icon className="size-3 shrink-0" weight="fill" />
                       <span>{lang.data.errors.status_levels[banner.level]}</span>
                     </span>
 

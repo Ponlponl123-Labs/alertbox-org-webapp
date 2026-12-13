@@ -213,9 +213,8 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         ) : (
           <ScrollArea
             ref={setScrollarea}
-            className={"h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px)] flex-1 flex flex-col relative m-1 rounded-sm border border-border bg-black/10 dark:bg-background"}
+            className={"h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px)] flex-1 flex flex-col relative m-1 ml-0 rounded-sm border border-border bg-background"}
           >
-
             <PageTransition
               effect="fade"
               pageKey={activeHomeView ?? pathname}

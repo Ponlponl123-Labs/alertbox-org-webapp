@@ -434,7 +434,7 @@ const AppSidebar = React.memo(function AppSidebar() {
 
       <motion.aside
         animate={{
-          width: isMobile ? 256 : (isCollapsed ? 52 : 232),
+          width: isMobile ? 256 : (isCollapsed ? 52 : 216),
         }}
         transition={{
           type: "spring",
@@ -448,13 +448,15 @@ const AppSidebar = React.memo(function AppSidebar() {
           isSidebarHiddenOnMobile ? "max-md:-translate-x-full" : "max-md:translate-x-0",
         )}
       >
-        <div className={cn("flex items-center justify-between shrink-0 px-3 py-2", isSidebarCollapsed && "px-1.5")}>
-          <div className="flex items-center gap-2">
-            <HandHeartIcon size={26} weight="fill" className="text-foreground" />
-            <span className={cn("text-sm font-light font-momo-trust-display tracking-wider transition-all", isSidebarCollapsed && "opacity-0 pointer-events-none")}>
-              AlertBox<span className="text-xs opacity-60 ml-0.5 font-light font-momo-trust-display tracking-wider">org</span>
+        <div className={cn("flex items-center justify-between shrink-0 px-2.5 py-3", isSidebarCollapsed && "px-1.5")}>
+          <Link href="/app" className={cn("flex items-center gap-2 hover:bg-primary/10 -my-1 -mx-2 py-1 px-2 rounded-lg", isSidebarCollapsed && "size-9.5 gap-0 -m-1.5 p-2")}>
+            <HandHeartIcon size={26} weight="fill" className={cn("text-foreground transition-all", isSidebarCollapsed ? "size-6.5" : "size-5")} />
+            <span className={cn("text-[15px] font-medium font-sans whitespace-nowrap transition-all", isSidebarCollapsed && "opacity-0 w-0 pointer-events-none")}>
+              AlertBox<span className="text-xs opacity-60 ml-0.5 font-light font-momo-trust-display tracking-wider hidden">org</span>
+              {" "}
+              Creator
             </span>
-          </div>
+          </Link>
           <Button
             variant="ghost"
             size="icon"
@@ -473,7 +475,7 @@ const AppSidebar = React.memo(function AppSidebar() {
           <AnimatePresence mode="popLayout">
             <motion.div
               initial={{ opacity: 0, x: 12, filter: "blur(4px)" }}
-              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+              animate={{ opacity: 1, x: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
               exit={{ opacity: 0, x: -12, filter: "blur(4px)" }}
               transition={{
                 duration: 0.2,
@@ -485,7 +487,7 @@ const AppSidebar = React.memo(function AppSidebar() {
               className="flex-1 flex flex-col gap-2 min-h-0 pt-0.5"
             >
               {sections.map((section) => (
-                <div key={section.id} className="flex flex-col gap-0.5">
+                <div key={section.id} className="flex flex-col gap-1">
                   {!isCollapsed && section.title && (
                     <div className="px-2 pt-2 pb-0.5 text-xs font-semibold text-muted-foreground/60">
                       {section.title}
@@ -493,14 +495,14 @@ const AppSidebar = React.memo(function AppSidebar() {
                   )}
                   {section.items.map((l: SidebarItem) =>
                     !l.href ? (
-                      <Collapsible.Root key={`${l.id}-${sidebarHydrated}`} className={"group/collapsible"}>
+                      <Collapsible.Root key={`${l.id}-${sidebarHydrated}`} className={"group/collapsible overflow-visible"}>
                         <AnimateIcon animateOnHover animateOnTap={"default-loop"} asChild>
                           <Collapsible.Trigger
                             className={cn(
-                              "rounded-lg whitespace-nowrap group overflow-hidden text-base gap-2.25 border-0 p-3 h-9 max-w-none text-foreground/40 w-full justify-start items-center flex no-underline!",
+                              "rounded-xl whitespace-nowrap group overflow-hidden text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 w-full justify-start items-center flex no-underline!",
                               "hover:bg-primary/5 hover:text-primary",
                               isCollapsed &&
-                              "aria-expanded:bg-background/80 aria-expanded:rounded-b-none",
+                              "aria-expanded:bg-muted aria-expanded:rounded-b-none",
                               isSidebarCollapsed && "p-2.5"
                             )}
                           >
@@ -538,22 +540,23 @@ const AppSidebar = React.memo(function AppSidebar() {
                         <Collapsible.Panel
                           data-default-transition="false"
                           className={cn(
-                            "py-0 flex flex-row gap-3 relative h-max",
+                            "py-0 flex flex-row gap-3 relative h-max overflow-visible!",
                             !isCollapsed && "pl-4.75 pr-0",
-                            isCollapsed && "bg-background/40 rounded-b-xl",
+                            isCollapsed && "bg-muted/60 rounded-b-xl",
                           )}
                         >
                           {!isCollapsed && (
                             <div className="h-auto w-px bg-foreground/10" />
                           )}
-                          <div className="flex flex-col relative gap-0.5 flex-1 min-w-0">
+                          <div className="flex flex-col relative gap-1 flex-1 min-w-0">
                             {l.links &&
                               l.links.map((ll: SidebarLink, ii: number) => (
                                 <Link key={ii} href={ll.href}>
                                   <AnimateIcon animateOnHover asChild>
                                     <Button
                                       className={cn(
-                                        "rounded-lg text-base gap-2.25 border-0 p-3 h-9 max-w-none text-foreground/40 w-full justify-start relative overflow-hidden",
+                                        "rounded-xl text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 w-full justify-start relative",
+                                        "hover:bg-primary/5 hover:text-primary",
                                         pathname === ll.href && "text-foreground",
                                         isSidebarCollapsed && "p-2.5"
                                       )}
@@ -562,13 +565,10 @@ const AppSidebar = React.memo(function AppSidebar() {
                                       <AnimatePresence mode="wait">
                                         {pathname === ll.href && (
                                           <motion.div
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1 }}
-                                            exit={{ opacity: 0 }}
                                             data-default-transition="false"
                                             id="sidebar-link-active"
                                             layoutId="sidebar-link-active"
-                                            className="absolute inset-0 rounded-lg bg-foreground/10 z-50 transition-none!"
+                                            className="absolute inset-0 rounded-xl bg-foreground/10 z-100! transition-none!"
                                           />
                                         )}
                                       </AnimatePresence>
@@ -598,7 +598,8 @@ const AppSidebar = React.memo(function AppSidebar() {
                         <AnimateIcon animateOnHover asChild>
                           <Button
                             className={cn(
-                              "rounded-lg text-base gap-2.25 border-0 p-3 h-9 max-w-none text-foreground/40 w-full justify-start relative overflow-hidden",
+                              "rounded-xl text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 w-full justify-start relative",
+                              "hover:bg-primary/5 hover:text-primary",
                               pathname === l.href && "text-foreground",
                               isSidebarCollapsed && "p-2.5"
                             )}
@@ -607,13 +608,10 @@ const AppSidebar = React.memo(function AppSidebar() {
                             <AnimatePresence mode="wait">
                               {pathname === l.href && (
                                 <motion.div
-                                  initial={{ opacity: 0 }}
-                                  animate={{ opacity: 1 }}
-                                  exit={{ opacity: 0 }}
                                   data-default-transition="false"
                                   id="sidebar-link-active"
                                   layoutId="sidebar-link-active"
-                                  className="absolute inset-0 rounded-lg bg-foreground/10 z-50 transition-none!"
+                                  className="absolute inset-0 rounded-xl bg-foreground/10 z-100! transition-none!"
                                 />
                               )}
                             </AnimatePresence>

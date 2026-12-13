@@ -327,9 +327,13 @@ function TabsContent({
       data-slot="tabs-content"
       inert={!isActive}
       style={{ overflow: 'hidden', ...style }}
-      initial={{ filter: 'blur(0px)' }}
-      animate={{ filter: isActive ? 'blur(0px)' : 'blur(4px)' }}
-      exit={{ filter: 'blur(0px)' }}
+      initial={false}
+      animate={
+        isActive
+          ? { filter: 'blur(0px)', transitionEnd: { filter: 'none' } }
+          : { filter: 'blur(4px)', transitionEnd: { filter: 'none' } }
+      }
+      exit={{ filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
       transition={{ type: 'spring', stiffness: 200, damping: 25 }}
       {...props}
     />

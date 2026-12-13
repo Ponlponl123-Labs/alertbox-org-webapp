@@ -42,13 +42,13 @@ export const NavUser = memo(function NavUser({ isCollapsed }: { isCollapsed?: bo
         <AnimateIcon animateOnHover animation="default" asChild>
           <Popover.Trigger
             className={cn(
-              "flex items-center gap-2.5 w-full p-2 rounded-lg hover:bg-foreground/5 data-[state=open]:bg-foreground/5 text-left select-none outline-none focus-visible:ring-1 focus-visible:ring-primary",
+              "flex items-center gap-2.5 w-full p-2 rounded-3xl hover:bg-foreground/5 data-[state=open]:bg-foreground/5 text-left select-none outline-none focus-visible:ring-1 focus-visible:ring-primary",
               isCollapsed && "justify-center p-1",
             )}
           >
-            <Avatar className="size-8 rounded-lg shrink-0 after:border-0">
-              {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} className="rounded-lg object-cover" />}
-              <AvatarFallback className="rounded-lg text-xs font-semibold bg-accent text-accent-foreground">
+            <Avatar className="size-6 rounded-full shrink-0 after:border-0">
+              {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} className="rounded-full object-cover" />}
+              <AvatarFallback className="rounded-full text-xs font-semibold bg-accent text-accent-foreground">
                 {getFallbackInitial(displayName)}
               </AvatarFallback>
             </Avatar>
@@ -58,14 +58,13 @@ export const NavUser = memo(function NavUser({ isCollapsed }: { isCollapsed?: bo
                 <span className="truncate font-semibold text-foreground text-xs">
                   {displayName}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  {displayEmail}
-                </span>
               </div>
             )}
 
             {!isCollapsed && (
-              <ChevronUpDown className="ml-auto size-4 text-muted-foreground/70 shrink-0" />
+              <div className="w-fit px-2 py-0.5 bg-linear-to-r from-blue-300/10 to-purple-300/10 text-accent-foreground text-xs rounded-2xl font-semibold border border-white/10 shadow-sm shadow-blue-500/20">
+                BETA
+              </div>
             )}
           </Popover.Trigger>
         </AnimateIcon>

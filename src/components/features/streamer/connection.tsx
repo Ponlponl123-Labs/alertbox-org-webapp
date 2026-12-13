@@ -262,7 +262,7 @@ export default function Connection({
                     <span
                       className={cn(
                         "size-1.5 rounded-full",
-                        isEnabled ? "bg-emerald-500 animate-pulse" : "bg-amber-500"
+                        isEnabled ? "bg-emerald-500" : "bg-amber-500"
                       )}
                     />
                     {isEnabled

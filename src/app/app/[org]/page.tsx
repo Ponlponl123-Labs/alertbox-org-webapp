@@ -81,6 +81,7 @@ export default function OrgOverviewPage({ demo, setName }: { demo?: boolean, set
             animate={{
               opacity: isBannerLoaded ? 1 : 0,
               filter: isBannerLoaded ? "blur(0px)" : "blur(6px)",
+              transitionEnd: isBannerLoaded ? { filter: "none" } : undefined,
             }}
             exit={{ opacity: 0, filter: "blur(6px)" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}

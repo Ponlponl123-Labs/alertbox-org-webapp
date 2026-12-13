@@ -29,7 +29,7 @@ import {
   TabsHighlightItem,
   TabsList,
   TabsTrigger,
-} from "@animate-ui/react/primitives/tabs";
+} from "@/components/animate-ui/primitives/animate/tabs";
 import {
   ContactlessPaymentIcon,
   FacebookLogoIcon,

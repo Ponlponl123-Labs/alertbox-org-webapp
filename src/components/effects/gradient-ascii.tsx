@@ -760,7 +760,7 @@ const GradientASCII = ({
       const s = settingsRef.current;
       view.width = w;
       view.height = h;
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 1.5);
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 1);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       sizeTarget(
@@ -815,11 +815,17 @@ const GradientASCII = ({
       }
     };
 
+    const FRAME_INTERVAL = 1000 / 30;
     const frame = (now: number) => {
       raf = 0;
       if (disposed || !visible || document.hidden) return;
       const s = settingsRef.current;
-      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
+      const busy = !reduce || introClock < 1 || clicks.length > 0 || trail.length > 0;
+      if (last && now - last < FRAME_INTERVAL - 1) {
+        if (busy) raf = requestAnimationFrame(frame);
+        return;
+      }
+      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 30;
       last = now;
       if (!reduce) {
         time += dt * s.speed * 0.5;
@@ -833,7 +839,6 @@ const GradientASCII = ({
       }
       updateInput(dt);
       draw();
-      const busy = !reduce || introClock < 1 || clicks.length > 0 || trail.length > 0;
       if (busy) raf = requestAnimationFrame(frame);
       else last = 0;
     };
@@ -930,7 +935,7 @@ const GradientASCII = ({
 
   useEffect(() => {
     wakeRef.current?.();
-  });
+  }, [shape, speed, lightMode, intro, glow, grain, gradientOpacity]);
 
   return (
     <div

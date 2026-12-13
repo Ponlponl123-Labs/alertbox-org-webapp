@@ -476,7 +476,7 @@ export default function DrapeBackground({
 
     const build = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = 1;
       width = rect.width;
       height = rect.height;
       if (width < 2 || height < 2) {
@@ -500,9 +500,14 @@ export default function DrapeBackground({
       draw();
     };
 
+    const FRAME_INTERVAL = 1000 / 30;
     const frame = (now: number) => {
       raf = 0;
       if (!(visible && cloth)) {
+        return;
+      }
+      if (last && !forces.grab && now - last < FRAME_INTERVAL - 1) {
+        raf = requestAnimationFrame(frame);
         return;
       }
       carry += last ? Math.min((now - last) / 1000, 0.1) : STEP;

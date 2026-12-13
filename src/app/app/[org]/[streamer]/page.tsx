@@ -95,6 +95,7 @@ export default function StreamerDashboardPage() {
           animate={{
             opacity: !bannerUrl || isBannerLoaded ? 1 : 0,
             filter: !bannerUrl || isBannerLoaded ? "blur(0px)" : "blur(6px)",
+            transitionEnd: !bannerUrl || isBannerLoaded ? { filter: "none" } : undefined,
           }}
           exit={{ opacity: 0, filter: "blur(6px)" }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
@@ -145,7 +146,7 @@ export default function StreamerDashboardPage() {
             <div className="flex flex-col gap-4">
               <motion.div
                 initial={skipInitial ? false : { opacity: 0, y: 4, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                 transition={{ delay: skipInitial ? 0 : 0.1, duration: 0.4 }}
                 className="size-42 rounded-full bg-foreground text-background font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">
                 {activeStreamer?.avatar ? (
@@ -165,7 +166,7 @@ export default function StreamerDashboardPage() {
                 <div className="flex items-center gap-2">
                   <motion.h1
                     initial={skipInitial ? false : { opacity: 0, y: 4, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                     transition={{ delay: skipInitial ? 0 : 0.2, duration: 0.4 }}
                     className="text-2xl lg:text-3xl xl:text-4xl font-semibold font-sans tracking-tight text-foreground">
                     {activeStreamer?.displayName || activeStreamer?.name || sd.channel_dashboard}
@@ -173,7 +174,7 @@ export default function StreamerDashboardPage() {
                   {activeStreamer?.uri && (
                     <motion.div
                       initial={skipInitial ? false : { opacity: 0, y: 4, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                       transition={{ delay: skipInitial ? 0 : 0.2, duration: 0.4 }}
                     >
                       <Link
@@ -190,7 +191,7 @@ export default function StreamerDashboardPage() {
                 </div>
                 <motion.p
                   initial={skipInitial ? false : { opacity: 0, y: 4, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                   transition={{ delay: skipInitial ? 0 : 0.3, duration: 0.4 }}
                   className="text-xs text-muted-foreground font-sans mt-0.5">
                   {sd.managed_under.split("{name}").map((part, idx, arr) => (
@@ -207,7 +208,7 @@ export default function StreamerDashboardPage() {
 
             <motion.div
               initial={skipInitial ? false : { opacity: 0, y: 4, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
               transition={{ delay: skipInitial ? 0 : 0.4, duration: 0.4 }}
               className="flex items-center gap-2"
             >

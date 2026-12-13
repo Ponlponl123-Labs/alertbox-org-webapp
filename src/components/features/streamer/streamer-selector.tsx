@@ -63,26 +63,26 @@ export function StreamerSelector({ isCollapsed }: { isCollapsed?: boolean }) {
   const streamers = activeOrg.streamers || [];
 
   return (
-    <div className="w-full shrink-0 mb-1.5 px-0.5">
+    <div className="w-full shrink-0 mb-1.5">
       <Popover open={open} onOpenChange={setOpen}>
         <AnimateIcon animateOnHover animation="default" asChild>
           <PopoverTrigger
             className={cn(
-              "flex items-center gap-2 w-full p-1.5 rounded-xl -mt-1 border-2 border-transparent data-popup-open:border-border data-popup-open:bg-foreground/5 bg-transparent hover:bg-foreground/10 text-xs select-none outline-none focus-visible:ring-1 focus-visible:ring-primary",
+              "flex items-center gap-2 w-full py-1 px-1.5 rounded-2xl -mt-1.5 border-2 border-transparent data-popup-open:border-border data-popup-open:bg-foreground/5 bg-transparent hover:bg-foreground/10 text-xs select-none outline-none focus-visible:ring-1 focus-visible:ring-primary",
               isCollapsed && "justify-center p-1 border-0 bg-transparent hover:bg-foreground/5",
             )}
             title={
               effectiveOrgMode
                 ? lang.data.components.streamer_selector.org_overview
                 : activeStreamer?.displayName ||
-                  activeStreamer?.name ||
-                  lang.data.components.streamer_selector.select_channel
+                activeStreamer?.name ||
+                lang.data.components.streamer_selector.select_channel
             }
           >
             <AnimatePresence mode="popLayout">
               <motion.div
                 initial={{ opacity: 0, y: 6, scale: 0.95, filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
                 exit={{ opacity: 0, y: -6, scale: 0.95, filter: "blur(4px)" }}
                 transition={{
                   duration: 0.36,
@@ -92,18 +92,18 @@ export function StreamerSelector({ isCollapsed }: { isCollapsed?: boolean }) {
                 key={`${activeStreamer?.name}-${effectiveOrgMode}`}
               >
                 {effectiveOrgMode ? (
-                  <div className="flex size-6 items-center justify-center rounded-md bg-muted text-muted-foreground shrink-0">
+                  <div className={cn("flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground shrink-0", isCollapsed && "size-7")}>
                     <BuildingsIcon size={13} weight="bold" />
                   </div>
                 ) : (
-                  <div className="flex size-6 items-center justify-center rounded-md bg-primary/10 text-primary shrink-0">
+                  <div className={cn("flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary shrink-0", isCollapsed && "size-7")}>
                     {activeStreamer?.avatar ? (
                       <Image
                         src={activeStreamer.avatar}
                         alt={activeStreamer.name}
                         width={20}
                         height={20}
-                        className="size-full rounded-lg object-cover"
+                        className="size-full rounded-full object-cover"
                         unoptimized
                       />
                     ) : (
@@ -118,8 +118,8 @@ export function StreamerSelector({ isCollapsed }: { isCollapsed?: boolean }) {
                       {effectiveOrgMode
                         ? lang.data.components.streamer_selector.org_overview_short
                         : activeStreamer?.displayName ||
-                          activeStreamer?.name ||
-                          lang.data.components.streamer_selector.no_channel}
+                        activeStreamer?.name ||
+                        lang.data.components.streamer_selector.no_channel}
                     </span>
                     <ChevronUpDown className="ml-auto size-3 text-muted-foreground/70 shrink-0" />
                   </div>

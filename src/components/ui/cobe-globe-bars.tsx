@@ -119,13 +119,23 @@ export function GlobeBars({
     let disposed = false;
 
     const isActive = () => inView && !document.hidden && !disposed;
+    const FRAME_INTERVAL = 1000 / 30;
+    let lastRender = 0;
 
-    function renderFrame() {
+    function renderFrame(now = performance.now()) {
       animationId = 0;
       if (!globe || disposed) return;
 
       const isInteracting = pointerInteracting.current !== null;
       const focus = focusLocationRef.current;
+
+      if (lastRender && !isInteracting && now - lastRender < FRAME_INTERVAL - 1) {
+        if (isActive()) {
+          animationId = requestAnimationFrame(renderFrame);
+        }
+        return;
+      }
+      lastRender = now;
 
       if (isInteracting) {
         currentVelocity = 0;
@@ -144,6 +154,7 @@ export function GlobeBars({
       } else if (!reduceMotion) {
         const targetVelocity = isHoveredRef.current ? 0 : speed;
         currentVelocity += (targetVelocity - currentVelocity) * 0.05;
+        if (Math.abs(currentVelocity) < 1e-5) currentVelocity = 0;
         phi += currentVelocity;
         theta += (0.2 - theta) * 0.05;
       }
@@ -157,8 +168,16 @@ export function GlobeBars({
         scale: currentScale,
       });
 
+      const isSettledHover =
+        isHoveredRef.current &&
+        !isInteracting &&
+        !focus &&
+        currentVelocity === 0 &&
+        Math.abs(currentScale - 1) < 1e-3 &&
+        Math.abs(theta - 0.2) < 1e-3;
+
       const needsMoreFrames =
-        isActive() && (!reduceMotion || isInteracting || Boolean(focus));
+        isActive() && !isSettledHover && (!reduceMotion || isInteracting || Boolean(focus));
       if (needsMoreFrames) {
         animationId = requestAnimationFrame(renderFrame);
       }
@@ -176,7 +195,7 @@ export function GlobeBars({
       if (width === 0) return;
 
       globe = createGlobe(canvas, {
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        devicePixelRatio: 1,
         width,
         height: width,
         phi: 0,
@@ -271,6 +290,7 @@ export function GlobeBars({
       }}
       onMouseLeave={() => {
         isHoveredRef.current = false;
+        wakeRef.current?.();
       }}
     >
       <style>{`
