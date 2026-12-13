@@ -21,6 +21,13 @@ import {
   SparkleIcon,
   MoneyIcon,
   XIcon,
+  SquaresFourIcon,
+  CoffeeIcon,
+  HeartIcon,
+  CreditCardIcon,
+  WalletIcon,
+  QrCodeIcon,
+  CalendarBlankIcon,
 } from "@phosphor-icons/react";
 import { toast } from "@/components/custom-ui/toast";
 import { cn, getFallbackInitial } from "@/lib/utils";
@@ -85,19 +92,19 @@ export default function StreamerTransactionsPage() {
   );
   const gatewayOptions = useMemo(
     () => [
-      { label: st.all_gateways, value: "ALL" },
-      { label: lang.data.app.connections.providers.bmac.name, value: "BMAC" },
-      { label: lang.data.app.connections.providers.kofi.name, value: "KOFI" },
-      { label: lang.data.app.connections.providers.stripe.name, value: "STRIPE" },
-      { label: lang.data.app.connections.providers.xendit.name, value: "XENDIT" },
-      { label: st.promptpay_ffp, value: "FFP" },
+      { label: st.all_gateways, value: "ALL", icon: SquaresFourIcon },
+      { label: lang.data.app.connections.providers.bmac.name, value: "BMAC", icon: CoffeeIcon },
+      { label: lang.data.app.connections.providers.kofi.name, value: "KOFI", icon: HeartIcon },
+      { label: lang.data.app.connections.providers.stripe.name, value: "STRIPE", icon: CreditCardIcon },
+      { label: lang.data.app.connections.providers.xendit.name, value: "XENDIT", icon: WalletIcon },
+      { label: st.promptpay_ffp, value: "FFP", icon: QrCodeIcon },
     ],
     [st.all_gateways, st.promptpay_ffp, lang.data.app.connections.providers],
   );
   const sortOptions = useMemo(
     () => [
-      { label: st.sort_date, value: "createdAt" },
-      { label: st.sort_amount, value: "amount" },
+      { label: st.sort_date, value: "createdAt", icon: CalendarBlankIcon },
+      { label: st.sort_amount, value: "amount", icon: MoneyIcon },
     ],
     [st.sort_date, st.sort_amount],
   );
@@ -642,13 +649,21 @@ export default function StreamerTransactionsPage() {
                   <SelectValue />
                 </SelectTrigger>
               </AnimateIcon>
-              <SelectContent className="-translate-x-4 -translate-y-1">
+              <SelectContent className="rounded-2xl p-1" alignItemWithTrigger={false}>
                 <SelectGroup>
-                  {gatewayOptions.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
+                  {gatewayOptions.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <SelectItem
+                        key={item.value}
+                        value={item.value}
+                        className="rounded-xl px-2.5 py-2 text-xs font-medium"
+                      >
+                        <Icon className="size-4 shrink-0" weight="fill" />
+                        <span>{item.label}</span>
+                      </SelectItem>
+                    );
+                  })}
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -666,13 +681,17 @@ export default function StreamerTransactionsPage() {
                   <SelectValue />
                 </SelectTrigger>
               </AnimateIcon>
-              <SelectContent className="-translate-x-5 -translate-y-1">
+              <SelectContent className="rounded-2xl p-1" alignItemWithTrigger={false}>
                 <SelectGroup>
-                  {sortOptions.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
+                  {sortOptions.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <SelectItem key={item.value} value={item.value} className="rounded-xl px-2.5 py-2 text-xs font-medium">
+                        <Icon className="size-4 shrink-0" weight="fill" />
+                        <span>{item.label}</span>
+                      </SelectItem>
+                    );
+                  })}
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -1199,21 +1218,28 @@ export default function StreamerTransactionsPage() {
                 </SelectTrigger>
                 <SelectContent className="w-full -translate-x-5 -translate-y-2">
                   <SelectGroup>
-                    {availableProviders.map((p) => (
-                      <SelectItem key={p} value={p}>
-                        {p === "BMAC"
-                          ? st.simulate_dialog.provider_bmac
-                          : p === "KOFI"
-                            ? lang.data.app.connections.providers.kofi.name
-                            : p === "STRIPE"
-                              ? st.simulate_dialog.provider_stripe
-                              : p === "XENDIT"
-                                ? lang.data.app.connections.providers.xendit.name
-                                : p === "FFP"
-                                  ? st.simulate_dialog.provider_promptpay
-                                  : p}
-                      </SelectItem>
-                    ))}
+                    {availableProviders.map((p) => {
+                      const opt = gatewayOptions.find((g) => g.value === p);
+                      const Icon = opt?.icon ?? CreditCardIcon;
+                      return (
+                        <SelectItem key={p} value={p}>
+                          <Icon className="size-4 shrink-0" weight="fill" />
+                          <span>
+                            {p === "BMAC"
+                              ? st.simulate_dialog.provider_bmac
+                              : p === "KOFI"
+                                ? lang.data.app.connections.providers.kofi.name
+                                : p === "STRIPE"
+                                  ? st.simulate_dialog.provider_stripe
+                                  : p === "XENDIT"
+                                    ? lang.data.app.connections.providers.xendit.name
+                                    : p === "FFP"
+                                      ? st.simulate_dialog.provider_promptpay
+                                      : p}
+                          </span>
+                        </SelectItem>
+                      );
+                    })}
                   </SelectGroup>
                 </SelectContent>
               </Select>

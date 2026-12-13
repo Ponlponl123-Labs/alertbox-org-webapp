@@ -11,10 +11,7 @@ import {
   Sarabun,
   Bai_Jamjuree,
 } from "next/font/google";
-import { CountryFlagsPolyfill } from "@/components/shared/country-flags-polyfill";
 import { preload } from "@/consts/theme";
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
 import { cn } from "@/lib/utils";
 import "@/styles/globals.css";
 import { UserContextProvider } from "@/contexts/user";
@@ -22,7 +19,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import BackendLivenessChecker from "@/components/shared/backend-liveness-checker";
 import BackendLivenessBanner from "@/components/shared/backend-liveness-banner";
 import Provider from "./provider";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 const momoTrustDisplay = Momo_Trust_Display({
   subsets: ["latin"],
@@ -133,20 +129,13 @@ export default function RootLayout({
         }}
       >
         <UserContextProvider>
-          <ScrollArea className={"w-dvw h-dvh z-50"}>
-            <BackendLivenessChecker />
-            <BackendLivenessBanner />
-            <TooltipProvider>
-              <Provider>
-                <Header />
-                <main id="app" className="w-[calc(100dvw-var(--scrollbar-margin,0))] min-h-[calc(100dvh-var(--status-banner-height,0))] flex flex-col">
-                  {children}
-                </main>
-                <Footer />
-                <CountryFlagsPolyfill />
-              </Provider>
-            </TooltipProvider>
-          </ScrollArea>
+          <BackendLivenessChecker />
+          <BackendLivenessBanner />
+          <TooltipProvider>
+            <Provider>
+              {children}
+            </Provider>
+          </TooltipProvider>
         </UserContextProvider>
       </body>
     </html>

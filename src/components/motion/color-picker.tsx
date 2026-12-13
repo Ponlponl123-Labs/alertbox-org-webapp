@@ -33,7 +33,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { EASE_OUT, SPRING_GLIDE, SPRING_LAYOUT, SPRING_PRESS } from "@/lib/ease";
+import { EASE_OUT, SPRING_GLIDE, SPRING_LAYOUT, SPRING_PRESS } from "@/consts/ease";
 import { useDismiss } from "@/lib/hooks/use-dismiss";
 function useMessages<T extends Record<string, string>>(_namespace: string, defaults: T, overrides?: Partial<T>) { return (key: keyof T, values?: Record<string, string | number>) => { let out = String(overrides?.[key] ?? defaults[key] ?? ""); if (values) { for (const [k, v] of Object.entries(values)) out = out.replaceAll(`{${k}}`, String(v)); } return out; }; }
 import { PresenceGate } from "@/lib/presence-gate";

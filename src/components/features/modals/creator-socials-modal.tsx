@@ -377,7 +377,7 @@ export function CreatorSocialsModal({
               >
                 {(orderedItems) => (
                   <>
-                    <SortableListGroup className="flex flex-col gap-1.5">
+                    <SortableListGroup className="flex flex-col">
                       {orderedItems.map((item) => {
                         const meta = PLATFORM_BY_KEY.get(item.platformKey) ?? SOCIAL_PLATFORMS[0];
                         const Icon = meta.icon;

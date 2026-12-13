@@ -18,7 +18,7 @@ function Login() {
   const lang = useStore(coreStore, (state) => state.lang);
 
   return (
-    <div className="min-h-[calc(100dvh-4rem-var(--status-banner-height,0))] relative flex p-2.5 items-center bg-foreground/5">
+    <div className="min-h-[calc(100dvh-var(--status-banner-height,0))] relative flex p-2.5 items-center bg-foreground/5">
       <div className="absolute inset-0">
         <GradientASCII
           colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}

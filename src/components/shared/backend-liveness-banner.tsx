@@ -16,6 +16,8 @@ import {
 import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { Diamond } from "../diamond";
 
 const CONFIG: Record<
   Exclude<SystemStatusLevel, "operational">,
@@ -41,7 +43,7 @@ const CONFIG: Record<
     liquidBlob: "bg-rose-500/30",
     border: "border-rose-500/20",
     ping: "bg-rose-400",
-    dot: "bg-rose-500",
+    dot: "bg-rose-500 text-rose-500",
     iconColor: "text-rose-400",
     textColor: "text-rose-100/90",
     badgeBg: "bg-rose-500/15",
@@ -142,7 +144,7 @@ export default function BackendLivenessBanner() {
   useEffect(() => {
     const el = containerRef.current;
     const updateHeight = () => {
-      const h = el && banners.length > 0 ? el.offsetHeight : 0;
+      const h = (el && banners.length > 0 ? el.offsetHeight : 0);
       coreStore.getState().setStatusBannerHeight(h);
       document.documentElement.style.setProperty(
         "--status-banner-height",
@@ -177,7 +179,10 @@ export default function BackendLivenessBanner() {
     <>
       <div
         ref={containerRef}
-        className="fixed top-0 left-0 right-0 z-20999 flex flex-col pointer-events-none select-none"
+        className={cn(
+          "fixed top-0 left-0 right-0 z-20999 p-1 flex flex-col pointer-events-none select-none",
+          banners.length > 0 && "pointer-events-auto bg-background",
+        )}
       >
         <AnimatePresence>
           {banners.map((banner) => {
@@ -193,38 +198,27 @@ export default function BackendLivenessBanner() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -48, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                className={`pointer-events-auto relative w-full overflow-hidden bg-zinc-950/80 supports-backdrop-filter:bg-zinc-950/50 supports-backdrop-filter:backdrop-blur-2xl bg-linear-to-r ${conf.gradient} border-b ${conf.border} shadow-[0_8px_32px_rgba(0,0,0,0.36)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-white/20 before:to-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-linear-to-r ${conf.glowLine}`}
+                className={`pointer-events-auto relative w-full overflow-hidden rounded-sm bg-popover bg-linear-to-r ${conf.gradient} ${conf.border} shadow-[0_8px_32px_rgba(0,0,0,0.36)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-black/20 before:to-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-linear-to-r ${conf.glowLine}`}
               >
-                <div
-                  className={`absolute -top-10 left-1/4 -translate-x-1/2 w-80 h-20 rounded-full blur-3xl pointer-events-none opacity-40 ${conf.liquidBlob}`}
-                />
-                <div
-                  className={`absolute -bottom-8 right-1/4 translate-x-1/2 w-80 h-16 rounded-full blur-3xl pointer-events-none opacity-30 ${conf.liquidBlob}`}
-                />
-                <motion.div
-                  animate={{ x: ["-100%", "200%"] }}
-                  transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
-                  className="absolute inset-0 w-1/2 bg-linear-to-r from-transparent via-white/8 to-transparent pointer-events-none"
-                />
-
-                <div className="relative max-w-7xl mx-auto px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 sm:gap-6">
+                <div className="max-w-7xl mx-auto px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 sm:gap-6">
                   <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                    <div className="relative flex items-center justify-center size-2.5 shrink-0">
+                    <div className="relative items-center justify-center size-2.5 shrink-0 hidden">
                       <span
                         className={`relative inline-flex rounded-full size-2 ${conf.dot} shadow-[0_0_8px_currentColor]`}
                       />
                     </div>
 
                     <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${conf.badgeBg} ${conf.badgeText} border ${conf.badgeBorder} shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] shrink-0`}
+                      className={`inline-flex absolute left-2 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider ${conf.badgeText} shrink-0`}
                     >
-                      <Icon className="size-3 shrink-0" weight="fill" />
+                      <Icon className={cn("size-4 shrink-0", conf.iconColor)} weight="fill" />
                       <span>{lang.data.errors.status_levels[banner.level]}</span>
                     </span>
 
                     <span
-                      className={`text-xs font-medium tracking-wide ${conf.textColor} font-sans truncate`}
+                      className={`text-xs flex-1 flex justify-center gap-2 items-center min-w-0 text-center font-medium tracking-wide ${conf.textColor} font-sans truncate`}
                     >
+                      <Diamond className="size-4" />
                       {banner.message}
                     </span>
                   </div>

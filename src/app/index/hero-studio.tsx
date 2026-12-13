@@ -34,7 +34,7 @@ export default function HeroStudio() {
           ALERTBOX<span className="text-[6dvw] font-light text-foreground/60">.org</span>
         </h1>
       </div>
-      <div className="absolute inset-0 pointer-events-none not-[@supports(color:color-mix(in_oklab,red,blue))]:hidden">
+      <div className="absolute top-0 left-0 size-full pointer-events-none not-[@supports(color:color-mix(in_oklab,red,blue))]:hidden">
         <ShapeWaves
           className="*:mask-b-from-0 dark:bg-[#101010] bg-[#ededed]"
           text="❤️ Alertbox.org"
