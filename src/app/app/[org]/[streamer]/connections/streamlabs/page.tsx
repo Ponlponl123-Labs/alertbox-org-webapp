@@ -642,7 +642,7 @@ function StreamlabsPageContent() {
             {isConnected ? (
               <Badge
                 variant="outline"
-                className="gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold border-0 bg-emerald-500/10 text-emerald-500 select-none"
+                className="gap-1.5 rounded-xl px-3 py-1.5 h-max text-xs font-semibold border-0 bg-emerald-500/10 text-emerald-500 select-none"
               >
                 <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 {lang.data.app.connections.status.connected}
@@ -797,7 +797,7 @@ function StreamlabsPageContent() {
                       </div>
 
                       {group.gatewayConnected ? (
-                        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 shrink-0 select-none">
+                        <span className="inline-flex items-center gap-1.5 h-max text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 shrink-0 select-none">
                           <span className="size-1.5 rounded-full bg-emerald-500" />
                           {lang.data.app.connections.status.connected}
                         </span>

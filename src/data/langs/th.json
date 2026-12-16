@@ -1101,7 +1101,7 @@
         "relay_kofi_purchase": "ส่งต่อยอดซื้อสินค้า Ko-fi",
         "relay_kofi_purchase_desc": "ส่งต่อการแจ้งเตือนยอดซื้อสินค้า (Shop Purchase) ของ Ko-fi ไปยัง Streamlabs",
         "relay_stripe": "ส่งต่อยอดชำระเงิน Stripe",
-        "relay_stripe_desc": "ส่งต่อการแจ้งเตือนการชำระเงินสำเร็จ (Card Payment) ของ Stripe ไปยัง Streamlabs",
+        "relay_stripe_desc": "ส่งต่อการแจ้งเตือนการชำระเงินสำเร็จของ Stripe ไปยัง Streamlabs",
         "btn_save": "บันทึกการตั้งค่า",
         "btn_disconnect": "ยกเลิกการเชื่อมต่อ",
         "logs_title": "ประวัติการส่งต่อข้อมูล",

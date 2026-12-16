@@ -397,12 +397,12 @@ function KofiPage() {
               <h2 className="text-2xl font-medium">{t.settings_title}</h2>
               {isConnected ? (
                 <span className="text-xs font-semibold px-3 py-2 bg-emerald-500/10 text-emerald-500 rounded-xl flex items-center gap-2 select-none animate-fade-in">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   {lang.data.app.connections.status.connected}
                 </span>
               ) : (
                 <span className="text-xs font-semibold px-3 py-2 bg-foreground/10 text-foreground/40 rounded-xl flex items-center gap-2 select-none">
-                  <span className="w-1.5 h-1.5 rounded-full bg-foreground/40" />
+                  <span className="size-1.5 rounded-full bg-foreground/40" />
                   {lang.data.app.connections.status.notconnected}
                 </span>
               )}

@@ -783,7 +783,7 @@ export default function PublicProfileClient({
                               <AnimateIcon animateOnHover key={idx} className="group w-full">
                                 <Button
                                   variant="outline"
-                                  className="p-4 w-full border-2 backdrop-blur-xl group-first:rounded-b-sm group-last:rounded-t-sm font-semibold h-max rounded-xl flex items-center justify-start gap-3"
+                                  className="p-4 w-full border-2 backdrop-blur-xl group-first:rounded-t-xl group-last:rounded-b-xl font-semibold h-max rounded-sm flex items-center justify-start gap-3"
                                   onClick={() => React.startTransition(() => {
                                     React.addTransitionType("nav-forward")
                                     setSelectedMethod(mthd.id as PaymentMethodType)

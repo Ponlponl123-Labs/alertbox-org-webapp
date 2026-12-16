@@ -1100,7 +1100,7 @@
         "relay_kofi_donation_desc": "Relay page tips and donation alerts",
         "relay_kofi_purchase": "Ko-fi Shop Purchases",
         "relay_kofi_purchase_desc": "Relay Ko-fi shop items purchase events",
-        "relay_stripe": "Stripe Card Payments",
+        "relay_stripe": "Stripe Payment Success",
         "relay_stripe_desc": "Relay direct card payment success events",
         "btn_save": "Save Settings",
         "btn_disconnect": "Disconnect Integration",
